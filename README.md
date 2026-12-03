@@ -354,3 +354,11 @@ Each file has a **detailed module-level comment block** at the top explaining it
 ---
 
 *Developed for ELEC3300 Embedded Systems Project. Repository: https://github.com/tototofu123/stm32*
+
+---
+
+Lai Man To, AI engineer, Hong Kong. HKUST Computer Engineering and AI, graduating spring 2027.
+
+- Portfolio: https://tototofu.com
+- Portfolio: https://lai.codes
+- Projects hub: https://tototofu123.github.io/
