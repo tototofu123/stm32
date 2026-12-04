@@ -5,12 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2839127654634803" crossorigin="anonymous"></script>
 <title>STM32 Tank Wargame</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500&family=Spectral:wght@400;500&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet">
 <style>
-body { background: #fff; color: #000; font-family: sans-serif; max-width: 640px; margin: 2em auto; padding: 0 1em; }
-a { color: #000; }
-h2 { font-size: 1.15em; margin: 1.5em 0 0.5em; }
-ul { padding-left: 20px; }
-li { margin-bottom: 0.4em; }
+:root {
+  --paper: oklch(94% 0.011 92);
+  --ink: oklch(17% 0.012 60);
+  --muted: oklch(46% 0.014 60);
+  --rule: oklch(68% 0.016 75);
+  --rule-2: oklch(34% 0.012 60);
+  --brick: oklch(44% 0.13 32);
+}
+body { background: var(--paper); color: var(--ink); font-family: "Spectral", Georgia, serif; font-weight: 400; max-width: 680px; margin: 48px auto; padding: 0 20px; line-height: 1.65; }
+h1 { font-family: "Zilla Slab", Georgia, serif; font-weight: 700; font-size: 2em; line-height: 1.15; margin: 0 0 0.6em; padding-bottom: 0.35em; border-bottom: 3px double var(--rule-2); }
+h2 { font-family: "Zilla Slab", Georgia, serif; font-weight: 700; font-size: 1.3em; margin: 2.25em 0 0.6em; padding-bottom: 0.25em; border-bottom: 1px solid var(--rule); }
+p { margin: 0 0 1em; }
+a { color: var(--brick); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+table { width: 100%; border-collapse: collapse; margin: 0 0 1.25em; }
+th { font-family: "Libre Franklin", sans-serif; font-weight: 500; font-size: 0.82em; letter-spacing: 0.04em; text-align: left; padding: 0.5em 0.75em 0.5em 0; border-bottom: 1px solid var(--rule-2); }
+td { vertical-align: top; padding: 0.65em 0.75em 0.65em 0; border-bottom: 1px solid var(--rule); line-height: 1.55; }
+td:first-child { white-space: nowrap; }
+code { font-family: ui-monospace, monospace; font-size: 0.92em; }
+footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid var(--rule); font-size: 0.9em; color: var(--muted); line-height: 1.8; }
 </style>
 </head>
 <body>
@@ -18,14 +34,15 @@ li { margin-bottom: 0.4em; }
 <p>Embedded tank combat wargame on STM32F103VET6 featuring WiFi control, AI bots, and real-time HUD.</p>
 <p>It runs on the STM32F103VET6 microcontroller with 7 vehicles, V0 to V6, each with distinct abilities. The real-time HUD is a 320 by 240 LCD plus dual 7-segment telemetry. Control is over WiFi through an ESP8266, and input is a joystick, buttons, capacitive touch, and a touchscreen. A buzzer, RGB LED, and 7-segment display give audio and visual feedback.</p>
 <h2>How it plays</h2>
-<ul>
-<li><b>Mode 1: Duel.</b> Pick a car, V0 to V6, each with its own timing. Real-time 1v1 against an ESP-controlled opponent, driven with the joystick and buttons. The HUD shows live laser status, motion percentage, and car specs: speed, charge, and cooldown. Deplete the opponent's HP to win. HP starts at 3, minimum 1.</li>
-<li><b>Mode 2: Drawing Challenge.</b> Pick your input, joystick for smooth drawing or touch for direct drawing. Trace a path on the canvas, scored by distance and time. The challenge countdown shows on the 7-segment display. At the end it shows your score and stats.</li>
-<li><b>Mode 3: Arena Battle.</b> Three AI opponents in an arena of 1x, 4x, or 9x size, with selectable difficulty: OFF, EASY, MID, or HARD. The arena has walls, rivers that slow movement, supplements that add 1 HP, and traps that take 1 HP. Power-ups are a speed boost, wings that ignore slowdown, and a shield that reflects damage. Combat uses collision bounce, projectile physics, and FOV-based aiming, with live HP on the display.</li>
-</ul>
+<table>
+<tr><th>Mode</th><th>How it plays</th></tr>
+<tr><td><b>Mode 1: Duel.</b></td><td>Pick a car, V0 to V6, each with its own timing. Real-time 1v1 against an ESP-controlled opponent, driven with the joystick and buttons. The HUD shows live laser status, motion percentage, and car specs: speed, charge, and cooldown. Deplete the opponent's HP to win. HP starts at 3, minimum 1.</td></tr>
+<tr><td><b>Mode 2: Drawing Challenge.</b></td><td>Pick your input, joystick for smooth drawing or touch for direct drawing. Trace a path on the canvas, scored by distance and time. The challenge countdown shows on the 7-segment display. At the end it shows your score and stats.</td></tr>
+<tr><td><b>Mode 3: Arena Battle.</b></td><td>Three AI opponents in an arena of 1x, 4x, or 9x size, with selectable difficulty: OFF, EASY, MID, or HARD. The arena has walls, rivers that slow movement, supplements that add 1 HP, and traps that take 1 HP. Power-ups are a speed boost, wings that ignore slowdown, and a shield that reflects damage. Combat uses collision bounce, projectile physics, and FOV-based aiming, with live HP on the display.</td></tr>
+</table>
 <p><a href="https://github.com/tototofu123/stm32">Source code on GitHub</a></p>
 <p><a href="https://tototofu123.github.io/">Back to hub</a></p>
 <script src="https://pub-c0c79e0aa41a4ab3b2471f33a653b969.r2.dev/promo.js"></script>
-<footer><a href="https://tototofu123.github.io/">Hub</a> | <a href="https://tototofu.com/">tototofu.com</a> | <a href="https://tototofu.com/certificates">Certificates</a> | <a href="https://tototofu.eu.cc/">Perihel daily</a> | <a href="https://laimanto.eu.cc/">LinkedIn status</a> | <a href="https://totolai.eu.cc/">Recent commits</a> | <a href="https://tototofu123.github.io/music-shuffler/">Music Shuffler demo</a> | <a href="https://tototofu123.github.io/mini-projects/">Mini Projects demo</a> | <a href="https://tototofu123.github.io/privacy.html">Privacy</a></footer>
+<footer><a href="https://tototofu123.github.io/">Hub</a> | <a href="https://tototofu.com/">tototofu.com</a> | <a href="https://lai.codes">lai.codes</a> | <a href="https://tototofu.com/certificates">Certificates</a> | <a href="https://tototofu.eu.cc/">Perihel daily</a> | <a href="https://laimanto.eu.cc/">LinkedIn status</a> | <a href="https://totolai.eu.cc/">Recent commits</a> | <a href="https://tototofu123.github.io/music-shuffler/">Music Shuffler demo</a> | <a href="https://tototofu123.github.io/mini-projects/">Mini Projects demo</a> | <a href="https://tototofu123.github.io/privacy.html">Privacy</a></footer>
 </body>
 </html>
